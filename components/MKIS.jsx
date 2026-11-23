@@ -867,6 +867,85 @@ const RC_LINE = "#cfe0f2";
 const RC_PERI_1 = "#aab1f3";
 const RC_PERI_2 = "#8b92e7";
 const RC_SANS = "'Trebuchet MS','Segoe UI',Arial,sans-serif";
+// ── Report-card colour themes ─────────────────────────────────────────────
+// One template, three colourways, picked by class:
+//   P4-P7   -> blue  (the original template, unchanged)
+//   P1-P3   -> red   (same structure, red frame / headers / tints / shapes)
+//   Nursery -> cream (same structure, cream frame / headers / tints / shapes)
+// The shared RC_* blue constants above stay as they are because Mark Entry
+// still uses them; only report cards read the theme.
+//   main     frame colour (the border around the white panel)
+//   head     table header-row fill        thText  text colour on that fill
+//   dark     section-heading text         title   "REPORT CARD" lettering
+//   name     school-name lettering        line    thin rules under headings
+//   light / lighter   alternating table-row tints
+//   peri1/peri2, accent1/accent2, orbit, stripe, disc   decorative shapes
+const RC_THEMES = {
+    blue: {
+        key: "blue",
+        main: RC_BLUE,
+        head: RC_BLUE,
+        thText: "#ffffff",
+        dark: RC_BLUE_DARK,
+        title: RC_BLUE,
+        name: "#1e3a6e",
+        light: RC_LIGHT,
+        lighter: RC_LIGHTER,
+        line: RC_LINE,
+        peri1: RC_PERI_1,
+        peri2: RC_PERI_2,
+        accent1: "#b9aaf1",
+        accent2: "#9a8fe6",
+        orbit: "#dbe8f6",
+        stripe: "#8f96e8",
+        disc: "#9aa1ea"
+    },
+    red: {
+        key: "red",
+        main: "#d2494a",
+        head: "#d2494a",
+        thText: "#ffffff",
+        dark: "#b3292b",
+        title: "#d2494a",
+        name: "#7f1d1d",
+        light: "#fde9e8",
+        lighter: "#fff4f3",
+        line: "#f3c9c8",
+        peri1: "#f2a0a0",
+        peri2: "#e36c6c",
+        accent1: "#f7b7a3",
+        accent2: "#ee8f7a",
+        orbit: "#f9d9d7",
+        stripe: "#e57b7b",
+        disc: "#ec9a9a"
+    },
+    cream: {
+        key: "cream",
+        main: "#f0e2b6",
+        head: "#dcc388",
+        thText: "#4a3410",
+        dark: "#8a6a2b",
+        title: "#c9a45a",
+        name: "#5b4320",
+        light: "#fbf5e2",
+        lighter: "#fffbee",
+        line: "#ecdcae",
+        peri1: "#f3e4b8",
+        peri2: "#e6d09a",
+        accent1: "#f7ecc9",
+        accent2: "#ecdcae",
+        orbit: "#f0e5c3",
+        stripe: "#e3cd91",
+        disc: "#ead9a8"
+    }
+};
+const rcThemeForClass = (cls)=>NURSERY_CLASSES.includes(cls) ? RC_THEMES.cream : LOWER_CLASSES.includes(cls) ? RC_THEMES.red : RC_THEMES.blue;
+const RCThemeContext = React.createContext(RC_THEMES.blue);
+// Per-theme CSS. The blue theme needs none (it is the base style); red and
+// cream re-colour the table shells, header rows and info-line rules. Header
+// cells carry their blue fill inline (rcTh is shared with Mark Entry), so the
+// header rule uses !important to win over it -- only inside a themed card.
+const rcThemeCss = (t)=>"\n.rc-t-".concat(t.key, " .rc-table-wrap { background: ").concat(t.light, "; }\n.rc-t-").concat(t.key, " .rc-table td { background: ").concat(t.light, "; }\n.rc-t-").concat(t.key, " .rc-table tbody tr:nth-child(even) td { background: ").concat(t.lighter, "; }\n.rc-t-").concat(t.key, " .rc-table th { background: ").concat(t.head, " !important; color: ").concat(t.thText, " !important; }\n.rc-t-").concat(t.key, " .rc-info-line { border-bottom-color: ").concat(t.line, " !important; }\n");
 // Table cell styles used ONLY on report cards (the shared th/td above are used
 // by dozens of other tables, so they are left alone). Background colours come
 // from REPORT_CARD_CSS (.rc-table) so alternate rows can be tinted; an inline
@@ -903,6 +982,12 @@ const RC_COMMENT = {
     fontStyle: "italic",
     color: "#1e3a6e"
 };
+// Conduct / Health / Attendance values: green italics.
+const RC_FILLED = {
+    fontWeight: 700,
+    fontStyle: "italic",
+    color: "#15803d"
+};
 // Class Teacher's Report text specifically: bold black.
 const RC_COMMENT_CLASS = {
     fontWeight: 700,
@@ -924,7 +1009,7 @@ const RC_HEADING_FONT = "'Bookman Old Style','Bookman Old Style MT',Georgia,seri
 // Scoped CSS for the report-card template. Print colours are forced on so the
 // blue frame, light-blue tables and decorations survive "Background graphics"
 // being off, and each pupil's card fills one A4 page (never split across two).
-const REPORT_CARD_CSS = "\n.rc-frame, .rc-frame * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n.rc-table-wrap { border-radius: 12px; overflow: hidden; background: ".concat(RC_LIGHT, "; }\n.rc-table td { background: ").concat(RC_LIGHT, "; }\n.rc-table tbody tr:nth-child(even) td { background: ").concat(RC_LIGHTER, "; }\n@media print {\n  .rc-sheet { break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; margin: 0 auto !important; }\n  .rc-sheet:last-child { break-after: auto; page-break-after: auto; }\n  .rc-sheet .rc-frame { min-height: 272mm; }\n}\n");
+const REPORT_CARD_CSS = "\n.rc-frame, .rc-frame * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n.rc-table-wrap { border-radius: 12px; overflow: hidden; background: ".concat(RC_LIGHT, "; }\n.rc-table td { background: ").concat(RC_LIGHT, "; }\n.rc-table tbody tr:nth-child(even) td { background: ").concat(RC_LIGHTER, "; }\n@media print {\n  .rc-sheet { break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; margin: 0 auto !important; }\n  .rc-sheet:last-child { break-after: auto; page-break-after: auto; }\n  .rc-sheet .rc-frame { min-height: 272mm; }\n}\n").concat(rcThemeCss(RC_THEMES.red), rcThemeCss(RC_THEMES.cream));
 // Rounded light-blue table shell shared by every report-card table.
 function RCTable(param) {
     let { children, labelWidth } = param;
@@ -955,6 +1040,7 @@ function RCTable(param) {
 // light-blue rules either side.
 function RCHeading(param) {
     let { children, tight } = param;
+    const t = React.useContext(RCThemeContext);
     return /*#__PURE__*/ _jsxs("div", {
         style: {
             display: "flex",
@@ -967,14 +1053,14 @@ function RCHeading(param) {
                 style: {
                     flex: 1,
                     height: 1,
-                    background: RC_LINE
+                    background: t.line
                 }
             }),
             /*#__PURE__*/ _jsx("div", {
                 style: {
                     fontWeight: 800,
                     fontSize: 13,
-                    color: RC_BLUE_DARK,
+                    color: t.dark,
                     letterSpacing: 0.5,
                     textAlign: "center"
                 },
@@ -984,7 +1070,7 @@ function RCHeading(param) {
                 style: {
                     flex: 1,
                     height: 1,
-                    background: RC_LINE
+                    background: t.line
                 }
             })
         ]
@@ -1145,6 +1231,7 @@ function RCScales(param) {
 // The template's illustrations, drawn as inline SVG/CSS (no image files) and
 // pinned to the frame's corners and edges. They sit behind the card's text.
 function RCDecorations() {
+    const t = React.useContext(RCThemeContext);
     const abs = {
         position: "absolute",
         zIndex: 1,
@@ -1153,7 +1240,7 @@ function RCDecorations() {
     const bubble = (extra)=>({
             ...abs,
             borderRadius: "50%",
-            background: "linear-gradient(135deg, ".concat(RC_PERI_1, ", ").concat(RC_PERI_2, ")"),
+            background: "linear-gradient(135deg, ".concat(t.peri1, ", ").concat(t.peri2, ")"),
             ...extra
         });
     const stripes = /*#__PURE__*/ _jsx(_Fragment, {
@@ -1165,7 +1252,7 @@ function RCDecorations() {
                 width: "20",
                 height: "7",
                 rx: "1.5",
-                fill: "#8f96e8",
+                fill: t.stripe,
                 transform: "rotate(60 11 ".concat(i * 20 + 9.5, ")")
             }, i))
     });
@@ -1185,7 +1272,7 @@ function RCDecorations() {
                     right: 120,
                     width: 50,
                     height: 50,
-                    background: "linear-gradient(135deg, #b9aaf1, #9a8fe6)"
+                    background: "linear-gradient(135deg, ".concat(t.accent1, ", ").concat(t.accent2, ")")
                 })
             }),
             /*#__PURE__*/ _jsx("div", {
@@ -1216,7 +1303,7 @@ function RCDecorations() {
                 children: [
                     /*#__PURE__*/ _jsxs("g", {
                         fill: "none",
-                        stroke: "#dbe8f6",
+                        stroke: t.orbit,
                         strokeWidth: "2",
                         children: [
                             /*#__PURE__*/ _jsx("ellipse", {
@@ -1340,7 +1427,7 @@ function RCDecorations() {
                 viewBox: "-38 -38 76 76",
                 style: {
                     ...abs,
-                    right: -14,
+                    right: -26,
                     top: "50%"
                 },
                 children: [
@@ -1535,7 +1622,7 @@ function RCDecorations() {
                         cx: "98",
                         cy: "102",
                         r: "42",
-                        fill: "#9aa1ea"
+                        fill: t.disc
                     }),
                     /*#__PURE__*/ _jsx("polygon", {
                         points: "6,98 112,46 112,98",
@@ -1588,7 +1675,8 @@ function RCDecorations() {
     });
 }
 function ReportCardFrame(param) {
-    let { children, subtitle, badgeSize = 52 } = param;
+    let { children, subtitle, badgeSize = 52, theme } = param;
+    const t = theme || RC_THEMES.blue;
     const badgeStyle = {
         width: badgeSize,
         height: badgeSize,
@@ -1599,12 +1687,14 @@ function ReportCardFrame(param) {
         flexShrink: 0
     };
     const inset = 24; // thickness of the blue border
-    return /*#__PURE__*/ _jsxs("div", {
-        className: "rc-frame",
+    return /*#__PURE__*/ _jsx(RCThemeContext.Provider, {
+        value: t,
+        children: /*#__PURE__*/ _jsxs("div", {
+        className: "rc-frame rc-t-".concat(t.key),
         style: {
             position: "relative",
             overflow: "hidden",
-            background: RC_BLUE,
+            background: t.main,
             padding: inset,
             borderRadius: 4,
             display: "flex",
@@ -1685,7 +1775,7 @@ function ReportCardFrame(param) {
                                         style: {
                                             fontWeight: 900,
                                             fontSize: 28,
-                                            color: "#1e3a6e",
+                                            color: t.name,
                                             textTransform: "uppercase",
                                             letterSpacing: 0.5,
                                             fontFamily: RC_HEADING_FONT
@@ -1768,7 +1858,7 @@ function ReportCardFrame(param) {
                                     fontSize: 40,
                                     lineHeight: 1,
                                     letterSpacing: 0.5,
-                                    color: RC_BLUE
+                                    color: t.title
                                 },
                                 children: "REPORT CARD"
                             }),
@@ -1800,14 +1890,14 @@ function ReportCardFrame(param) {
                     /*#__PURE__*/ _jsx("div", {
                         style: {
                             height: 1,
-                            background: RC_LINE,
+                            background: t.line,
                             margin: "12px 0 10px"
                         }
                     }),
                     children,
                     /*#__PURE__*/ _jsxs("div", {
                         style: {
-                            minHeight: 78,
+                            minHeight: 100,
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -1826,6 +1916,7 @@ function ReportCardFrame(param) {
                 ]
             })
         ]
+    })
     });
 }
 // Exam types the Special Grading Scale can be scoped to. A class's special
@@ -3108,7 +3199,7 @@ function expandOverflowForCapture(root) {
 // stay sharp once placed into the PDF, instead of looking soft/blurry when
 // the page is zoomed in or printed at full size.
 async function nodeToPdfPageSlices(node) {
-    let scale = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 3, orientation = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : "portrait";
+    let scale = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 3, orientation = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : "portrait", fitPage = arguments.length > 3 && arguments[3] === true;
     const pageWmm = orientation === "landscape" ? PDF_PAGE_H_MM : PDF_PAGE_W_MM;
     const pageHmm = orientation === "landscape" ? PDF_PAGE_W_MM : PDF_PAGE_H_MM;
     const restore = expandOverflowForCapture(node);
@@ -3122,7 +3213,10 @@ async function nodeToPdfPageSlices(node) {
     // safe ceiling, rather than always using the requested scale blindly.
     const MAX_CANVAS_DIMENSION = 4096;
     const rawW = node.scrollWidth || node.offsetWidth || 1;
-    const rawH = node.scrollHeight || node.offsetHeight || 1;
+    let rawH = node.scrollHeight || node.offsetHeight || 1;
+    // fitPage (report cards): the card is stretched to a full A4 page, so size the
+    // canvas guard for that height rather than the card's natural (shorter) one.
+    if (fitPage) rawH = Math.max(rawH, Math.ceil(rawW * pageHmm / pageWmm));
     const effectiveScale = Math.max(1, Math.min(scale, MAX_CANVAS_DIMENSION / rawW, MAX_CANVAS_DIMENSION / rawH));
     let canvas;
     try {
@@ -3138,10 +3232,40 @@ async function nodeToPdfPageSlices(node) {
                 doc.querySelectorAll(".no-print").forEach((el)=>{
                     el.style.display = "none";
                 });
+                // Report cards: make every card exactly A4-shaped (like the 272mm
+                // min-height print uses) so the motto/footer sits at the bottom of
+                // the page and nothing is left to drift into the corner artwork.
+                if (fitPage) {
+                    doc.querySelectorAll(".rc-frame").forEach((f)=>{
+                        const w = f.offsetWidth;
+                        if (w) f.style.minHeight = Math.ceil(w * pageHmm / pageWmm) + "px";
+                    });
+                }
             }
         });
     } finally{
         restore();
+    }
+    // Report cards: ONE card = ONE page. If the card is taller than A4 (long
+    // comments, an extra grading scale) it is scaled down to fit the page
+    // instead of being sliced through the middle of a table or sentence, which
+    // is what produced cut-off / overlapping text across two PDF pages.
+    if (fitPage) {
+        const ratio = canvas.height / canvas.width;
+        let w = pageWmm, h = pageWmm * ratio;
+        if (h > pageHmm) {
+            h = pageHmm;
+            w = pageHmm / ratio;
+        }
+        return [
+            {
+                dataUrl: canvas.toDataURL("image/png"),
+                widthMm: w,
+                heightMm: h,
+                xMm: (pageWmm - w) / 2,
+                yMm: 0
+            }
+        ];
     }
     const pxPerMm = canvas.width / pageWmm;
     const pageHeightPx = Math.max(1, Math.floor(pxPerMm * pageHmm));
@@ -3235,6 +3359,9 @@ function recompressStoredDataUrl(dataUrl) {
 }
 async function downloadNodesAsPdf(nodes, filename) {
     let orientation = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : "portrait";
+    // Optional 4th argument { fitPage: true } = one node per A4 page, no slicing
+    // (used by Report Cards).
+    const fitPage = arguments.length > 3 && !!arguments[3] && arguments[3].fitPage === true;
     const validNodes = nodes.filter(Boolean);
     if (!validNodes.length) return;
     const pdf = new jsPDF({
@@ -3245,10 +3372,10 @@ async function downloadNodesAsPdf(nodes, filename) {
     });
     let started = false;
     for (const node of validNodes){
-        const slices = await nodeToPdfPageSlices(node, 3, orientation);
+        const slices = await nodeToPdfPageSlices(node, 3, orientation, fitPage);
         for (const slice of slices){
             if (started) pdf.addPage();
-            pdf.addImage(slice.dataUrl, "PNG", 0, 0, slice.widthMm, slice.heightMm);
+            pdf.addImage(slice.dataUrl, "PNG", slice.xMm || 0, slice.yMm || 0, slice.widthMm, slice.heightMm);
             started = true;
         }
     }
@@ -13971,7 +14098,9 @@ function NurseryReportCard(param) {
                             try {
                                 var _cardsWrapRef_current;
                                 const nodes = Array.from(((_cardsWrapRef_current = cardsWrapRef.current) === null || _cardsWrapRef_current === void 0 ? void 0 : _cardsWrapRef_current.querySelectorAll(".rc-sheet")) || []);
-                                await downloadNodesAsPdf(nodes, "".concat(safeFileName(cls), "_").concat(safeFileName(term), "_").concat(year, "_Report_Cards.pdf"));
+                                await downloadNodesAsPdf(nodes, "".concat(safeFileName(cls), "_").concat(safeFileName(term), "_").concat(year, "_Report_Cards.pdf"), "portrait", {
+                                    fitPage: true
+                                });
                             } finally{
                                 setPdfBusy(false);
                             }
@@ -13998,8 +14127,10 @@ function NurseryReportCard(param) {
                         },
                         children: /*#__PURE__*/ _jsxs(ReportCardFrame, {
                             subtitle: "".concat(cls, " — ").concat(term, " ").concat(year),
+                            theme: RC_THEMES.cream,
                             children: [
                                 /*#__PURE__*/ _jsxs("div", {
+                                    className: "rc-info-line",
                                     style: {
                                         ...RC_INFO_LINE,
                                         marginBottom: 6
@@ -14019,6 +14150,7 @@ function NurseryReportCard(param) {
                                     ]
                                 }),
                                 /*#__PURE__*/ _jsxs("div", {
+                                    className: "rc-info-line",
                                     style: RC_INFO_LINE,
                                     children: [
                                         /*#__PURE__*/ _jsx("b", {
@@ -14219,8 +14351,24 @@ function NurseryReportCard(param) {
                                                 c.end.grade
                                             ]
                                         }),
-                                        /*#__PURE__*/ _jsx("div", {
-                                            children: "CONDUCT: __________________\xa0\xa0HEALTH: __________________\xa0\xa0ATTENDANCE: __________________"
+                                        /*#__PURE__*/ _jsxs("div", {
+                                            children: [
+                                                "CONDUCT: ",
+                                                /*#__PURE__*/ _jsx("span", {
+                                                    style: RC_FILLED,
+                                                    children: "GOOD"
+                                                }),
+                                                "\xa0\xa0HEALTH: ",
+                                                /*#__PURE__*/ _jsx("span", {
+                                                    style: RC_FILLED,
+                                                    children: "GOOD"
+                                                }),
+                                                "\xa0\xa0ATTENDANCE: ",
+                                                /*#__PURE__*/ _jsx("span", {
+                                                    style: RC_FILLED,
+                                                    children: "Regular"
+                                                })
+                                            ]
                                         }),
                                         c.comments.teacher ? /*#__PURE__*/ _jsxs("div", {
                                             style: {
@@ -21931,7 +22079,7 @@ function ResultSheets(param) {
                                                 '"',
                                                 RAVEN_SCHOOL_MOTTO,
                                                 '" | ',
-                                            periodTitle,
+                                                periodTitle,
                                                 " ",
                                                 year,
                                                 " - ",
@@ -23356,7 +23504,9 @@ function ReportCards(param) {
                             try {
                                 var _cardsWrapRef_current;
                                 const nodes = Array.from(((_cardsWrapRef_current = cardsWrapRef.current) === null || _cardsWrapRef_current === void 0 ? void 0 : _cardsWrapRef_current.querySelectorAll(".rc-sheet")) || []);
-                                await downloadNodesAsPdf(nodes, "".concat(safeFileName(cls), "_").concat(safeFileName(term), "_").concat(year, "_Report_Cards.pdf"));
+                                await downloadNodesAsPdf(nodes, "".concat(safeFileName(cls), "_").concat(safeFileName(term), "_").concat(year, "_Report_Cards.pdf"), "portrait", {
+                                    fitPage: true
+                                });
                             } finally{
                                 setPdfBusy(false);
                             }
@@ -23445,8 +23595,10 @@ function ReportCards(param) {
                         },
                         children: /*#__PURE__*/ _jsxs(ReportCardFrame, {
                             subtitle: undefined,
+                            theme: rcThemeForClass(cls),
                             children: [
                                 /*#__PURE__*/ _jsxs("div", {
+                                    className: "rc-info-line",
                                     style: {
                                         ...RC_INFO_LINE,
                                         marginBottom: 6
@@ -23466,6 +23618,7 @@ function ReportCards(param) {
                                     ]
                                 }),
                                 /*#__PURE__*/ _jsxs("div", {
+                                    className: "rc-info-line",
                                     style: RC_INFO_LINE,
                                     children: [
                                         /*#__PURE__*/ _jsx("b", {
@@ -23950,8 +24103,24 @@ function ReportCards(param) {
                                                 c.end.div
                                             ]
                                         }),
-                                        /*#__PURE__*/ _jsx("div", {
-                                            children: "CONDUCT: __________________\xa0\xa0HEALTH: __________________\xa0\xa0ATTENDANCE: __________________"
+                                        /*#__PURE__*/ _jsxs("div", {
+                                            children: [
+                                                "CONDUCT: ",
+                                                /*#__PURE__*/ _jsx("span", {
+                                                    style: RC_FILLED,
+                                                    children: "GOOD"
+                                                }),
+                                                "\xa0\xa0HEALTH: ",
+                                                /*#__PURE__*/ _jsx("span", {
+                                                    style: RC_FILLED,
+                                                    children: "GOOD"
+                                                }),
+                                                "\xa0\xa0ATTENDANCE: ",
+                                                /*#__PURE__*/ _jsx("span", {
+                                                    style: RC_FILLED,
+                                                    children: "Regular"
+                                                })
+                                            ]
                                         }),
                                         c.comments.teacher ? /*#__PURE__*/ _jsxs("div", {
                                             style: {
