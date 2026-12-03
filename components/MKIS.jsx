@@ -940,7 +940,7 @@ const RC_THEMES = {
     }
 };
 const rcThemeForClass = (cls)=>NURSERY_CLASSES.includes(cls) ? RC_THEMES.cream : LOWER_CLASSES.includes(cls) ? RC_THEMES.red : RC_THEMES.blue;
-const RCThemeContext = React.createContext(RC_THEMES.blue);
+const RCThemeContext = /*#__PURE__*/ React.createContext(RC_THEMES.blue);
 // Per-theme CSS. The blue theme needs none (it is the base style); red and
 // cream re-colour the table shells, header rows and info-line rules. Header
 // cells carry their blue fill inline (rcTh is shared with Mark Entry), so the
@@ -1690,233 +1690,233 @@ function ReportCardFrame(param) {
     return /*#__PURE__*/ _jsx(RCThemeContext.Provider, {
         value: t,
         children: /*#__PURE__*/ _jsxs("div", {
-        className: "rc-frame rc-t-".concat(t.key),
-        style: {
-            position: "relative",
-            overflow: "hidden",
-            background: t.main,
-            padding: inset,
-            borderRadius: 4,
-            display: "flex",
-            flexDirection: "column"
-        },
-        children: [
-            /*#__PURE__*/ _jsx("div", {
-                style: {
-                    position: "absolute",
-                    top: inset,
-                    left: inset,
-                    right: inset,
-                    bottom: inset,
-                    background: "white"
-                }
-            }),
-            /*#__PURE__*/ _jsx(RCDecorations, {}),
-            /*#__PURE__*/ _jsx("div", {
-                style: {
-                    position: "absolute",
-                    top: inset,
-                    left: inset,
-                    right: inset,
-                    bottom: inset,
-                    zIndex: 1,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    overflow: "hidden",
-                    pointerEvents: "none"
-                },
-                children: /*#__PURE__*/ _jsx("img", {
-                    src: RAVEN_BADGE,
-                    alt: "",
-                    "aria-hidden": "true",
+            className: "rc-frame rc-t-".concat(t.key),
+            style: {
+                position: "relative",
+                overflow: "hidden",
+                background: t.main,
+                padding: inset,
+                borderRadius: 4,
+                display: "flex",
+                flexDirection: "column"
+            },
+            children: [
+                /*#__PURE__*/ _jsx("div", {
                     style: {
-                        width: "56%",
-                        maxWidth: 300,
-                        objectFit: "contain",
-                        opacity: 0.07,
-                        transform: "rotate(-15deg)"
+                        position: "absolute",
+                        top: inset,
+                        left: inset,
+                        right: inset,
+                        bottom: inset,
+                        background: "white"
                     }
-                })
-            }),
-            /*#__PURE__*/ _jsxs("div", {
-                style: {
-                    position: "relative",
-                    zIndex: 2,
-                    padding: "14px 36px 0",
-                    flex: 1,
-                    display: "flex",
-                    flexDirection: "column"
-                },
-                children: [
-                    /*#__PURE__*/ _jsxs("div", {
+                }),
+                /*#__PURE__*/ _jsx(RCDecorations, {}),
+                /*#__PURE__*/ _jsx("div", {
+                    style: {
+                        position: "absolute",
+                        top: inset,
+                        left: inset,
+                        right: inset,
+                        bottom: inset,
+                        zIndex: 1,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        overflow: "hidden",
+                        pointerEvents: "none"
+                    },
+                    children: /*#__PURE__*/ _jsx("img", {
+                        src: RAVEN_BADGE,
+                        alt: "",
+                        "aria-hidden": "true",
                         style: {
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            gap: 12,
-                            padding: "0 26px",
-                            marginBottom: 4
-                        },
-                        children: [
-                            /*#__PURE__*/ _jsx("img", {
-                                src: RAVEN_BADGE,
-                                alt: "Raven Junior School badge",
-                                width: badgeSize,
-                                height: badgeSize,
-                                style: badgeStyle
-                            }),
-                            /*#__PURE__*/ _jsxs("div", {
-                                style: {
-                                    textAlign: "center"
-                                },
-                                children: [
-                                    /*#__PURE__*/ _jsx("div", {
-                                        style: {
-                                            fontWeight: 900,
-                                            fontSize: 28,
-                                            color: t.name,
-                                            textTransform: "uppercase",
-                                            letterSpacing: 0.5,
-                                            fontFamily: RC_HEADING_FONT
-                                        },
-                                        children: RAVEN_SCHOOL_NAME
-                                    }),
-                                    /*#__PURE__*/ _jsx("div", {
-                                        style: {
-                                            fontSize: 12,
-                                            color: "#374151",
-                                            marginTop: 1,
-                                            fontFamily: RC_HEADING_FONT
-                                        },
-                                        children: "P.O. Box 731, Tororo \xa0|\xa0 📞 +256776745781 / +256789113131"
-                                    })
-                                ]
-                            }),
-                            /*#__PURE__*/ _jsx("img", {
-                                src: RAVEN_BADGE,
-                                alt: "Raven Junior School badge",
-                                width: badgeSize,
-                                height: badgeSize,
-                                style: badgeStyle
-                            })
-                        ]
-                    }),
-                    /*#__PURE__*/ _jsxs("div", {
-                        style: {
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            gap: 14,
-                            marginTop: 6
-                        },
-                        children: [
-                            /*#__PURE__*/ _jsxs("svg", {
-                                width: "34",
-                                height: "46",
-                                viewBox: "0 0 34 46",
-                                style: {
-                                    transform: "rotate(-12deg)",
-                                    flexShrink: 0
-                                },
-                                children: [
-                                    /*#__PURE__*/ _jsx("path", {
-                                        d: "M17 2 C8 2 2 9 2 17 C2 23 5 26 8 30 C10 32.5 10 34 10 36 L24 36 C24 34 24 32.5 26 30 C29 26 32 23 32 17 C32 9 26 2 17 2 Z",
-                                        fill: "#f6a52b"
-                                    }),
-                                    /*#__PURE__*/ _jsx("ellipse", {
-                                        cx: "11",
-                                        cy: "12",
-                                        rx: "4",
-                                        ry: "6",
-                                        fill: "#ffd27a",
-                                        opacity: "0.75",
-                                        transform: "rotate(20 11 12)"
-                                    }),
-                                    /*#__PURE__*/ _jsx("rect", {
-                                        x: "10",
-                                        y: "36",
-                                        width: "14",
-                                        height: "4",
-                                        rx: "1.5",
-                                        fill: "#555"
-                                    }),
-                                    /*#__PURE__*/ _jsx("rect", {
-                                        x: "12",
-                                        y: "40",
-                                        width: "10",
-                                        height: "4",
-                                        rx: "1.5",
-                                        fill: "#3a3a3a"
-                                    })
-                                ]
-                            }),
-                            /*#__PURE__*/ _jsx("div", {
-                                style: {
-                                    fontFamily: RC_SANS,
-                                    fontWeight: 800,
-                                    fontSize: 40,
-                                    lineHeight: 1,
-                                    letterSpacing: 0.5,
-                                    color: t.title
-                                },
-                                children: "REPORT CARD"
-                            }),
-                            /*#__PURE__*/ _jsx("span", {
-                                style: {
-                                    width: 14,
-                                    height: 14,
-                                    borderRadius: "50%",
-                                    background: "#ffe100",
-                                    alignSelf: "flex-start",
-                                    flexShrink: 0
-                                }
-                            })
-                        ]
-                    }),
-                    subtitle ? /*#__PURE__*/ _jsx("div", {
-                        style: {
-                            fontFamily: RC_SANS,
-                            fontWeight: 800,
-                            fontSize: 13,
-                            color: "#111827",
-                            textAlign: "center",
-                            textTransform: "uppercase",
-                            letterSpacing: 0.4,
-                            marginTop: 8
-                        },
-                        children: subtitle
-                    }) : null,
-                    /*#__PURE__*/ _jsx("div", {
-                        style: {
-                            height: 1,
-                            background: t.line,
-                            margin: "12px 0 10px"
+                            width: "56%",
+                            maxWidth: 300,
+                            objectFit: "contain",
+                            opacity: 0.07,
+                            transform: "rotate(-15deg)"
                         }
-                    }),
-                    children,
-                    /*#__PURE__*/ _jsxs("div", {
-                        style: {
-                            minHeight: 100,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            textAlign: "center",
-                            fontSize: 11,
-                            fontStyle: "italic",
-                            color: "#374151",
-                            marginTop: "auto",
-                            paddingTop: 6
-                        },
-                        children: [
-                            "MOTTO: ",
-                            RAVEN_SCHOOL_MOTTO
-                        ]
                     })
-                ]
-            })
-        ]
-    })
+                }),
+                /*#__PURE__*/ _jsxs("div", {
+                    style: {
+                        position: "relative",
+                        zIndex: 2,
+                        padding: "14px 36px 0",
+                        flex: 1,
+                        display: "flex",
+                        flexDirection: "column"
+                    },
+                    children: [
+                        /*#__PURE__*/ _jsxs("div", {
+                            style: {
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: 12,
+                                padding: "0 26px",
+                                marginBottom: 4
+                            },
+                            children: [
+                                /*#__PURE__*/ _jsx("img", {
+                                    src: RAVEN_BADGE,
+                                    alt: "Raven Junior School badge",
+                                    width: badgeSize,
+                                    height: badgeSize,
+                                    style: badgeStyle
+                                }),
+                                /*#__PURE__*/ _jsxs("div", {
+                                    style: {
+                                        textAlign: "center"
+                                    },
+                                    children: [
+                                        /*#__PURE__*/ _jsx("div", {
+                                            style: {
+                                                fontWeight: 900,
+                                                fontSize: 28,
+                                                color: t.name,
+                                                textTransform: "uppercase",
+                                                letterSpacing: 0.5,
+                                                fontFamily: RC_HEADING_FONT
+                                            },
+                                            children: RAVEN_SCHOOL_NAME
+                                        }),
+                                        /*#__PURE__*/ _jsx("div", {
+                                            style: {
+                                                fontSize: 12,
+                                                color: "#374151",
+                                                marginTop: 1,
+                                                fontFamily: RC_HEADING_FONT
+                                            },
+                                            children: "P.O. Box 731, Tororo \xa0|\xa0 📞 +256776745781 / +256789113131"
+                                        })
+                                    ]
+                                }),
+                                /*#__PURE__*/ _jsx("img", {
+                                    src: RAVEN_BADGE,
+                                    alt: "Raven Junior School badge",
+                                    width: badgeSize,
+                                    height: badgeSize,
+                                    style: badgeStyle
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ _jsxs("div", {
+                            style: {
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: 14,
+                                marginTop: 6
+                            },
+                            children: [
+                                /*#__PURE__*/ _jsxs("svg", {
+                                    width: "34",
+                                    height: "46",
+                                    viewBox: "0 0 34 46",
+                                    style: {
+                                        transform: "rotate(-12deg)",
+                                        flexShrink: 0
+                                    },
+                                    children: [
+                                        /*#__PURE__*/ _jsx("path", {
+                                            d: "M17 2 C8 2 2 9 2 17 C2 23 5 26 8 30 C10 32.5 10 34 10 36 L24 36 C24 34 24 32.5 26 30 C29 26 32 23 32 17 C32 9 26 2 17 2 Z",
+                                            fill: "#f6a52b"
+                                        }),
+                                        /*#__PURE__*/ _jsx("ellipse", {
+                                            cx: "11",
+                                            cy: "12",
+                                            rx: "4",
+                                            ry: "6",
+                                            fill: "#ffd27a",
+                                            opacity: "0.75",
+                                            transform: "rotate(20 11 12)"
+                                        }),
+                                        /*#__PURE__*/ _jsx("rect", {
+                                            x: "10",
+                                            y: "36",
+                                            width: "14",
+                                            height: "4",
+                                            rx: "1.5",
+                                            fill: "#555"
+                                        }),
+                                        /*#__PURE__*/ _jsx("rect", {
+                                            x: "12",
+                                            y: "40",
+                                            width: "10",
+                                            height: "4",
+                                            rx: "1.5",
+                                            fill: "#3a3a3a"
+                                        })
+                                    ]
+                                }),
+                                /*#__PURE__*/ _jsx("div", {
+                                    style: {
+                                        fontFamily: RC_SANS,
+                                        fontWeight: 800,
+                                        fontSize: 40,
+                                        lineHeight: 1,
+                                        letterSpacing: 0.5,
+                                        color: t.title
+                                    },
+                                    children: "REPORT CARD"
+                                }),
+                                /*#__PURE__*/ _jsx("span", {
+                                    style: {
+                                        width: 14,
+                                        height: 14,
+                                        borderRadius: "50%",
+                                        background: "#ffe100",
+                                        alignSelf: "flex-start",
+                                        flexShrink: 0
+                                    }
+                                })
+                            ]
+                        }),
+                        subtitle ? /*#__PURE__*/ _jsx("div", {
+                            style: {
+                                fontFamily: RC_SANS,
+                                fontWeight: 800,
+                                fontSize: 13,
+                                color: "#111827",
+                                textAlign: "center",
+                                textTransform: "uppercase",
+                                letterSpacing: 0.4,
+                                marginTop: 8
+                            },
+                            children: subtitle
+                        }) : null,
+                        /*#__PURE__*/ _jsx("div", {
+                            style: {
+                                height: 1,
+                                background: t.line,
+                                margin: "12px 0 10px"
+                            }
+                        }),
+                        children,
+                        /*#__PURE__*/ _jsxs("div", {
+                            style: {
+                                minHeight: 100,
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                textAlign: "center",
+                                fontSize: 11,
+                                fontStyle: "italic",
+                                color: "#374151",
+                                marginTop: "auto",
+                                paddingTop: 6
+                            },
+                            children: [
+                                "MOTTO: ",
+                                RAVEN_SCHOOL_MOTTO
+                            ]
+                        })
+                    ]
+                })
+            ]
+        })
     });
 }
 // Exam types the Special Grading Scale can be scoped to. A class's special
@@ -3224,6 +3224,12 @@ async function nodeToPdfPageSlices(node) {
             scale: effectiveScale,
             useCORS: true,
             backgroundColor: "#ffffff",
+            // Speed: html2canvas clones the WHOLE document for every capture. For
+            // report cards that meant cloning every other pupil's card (and the
+            // rest of the app) once per card -- the main reason class PDFs were
+            // slow. Skip the sibling cards so each clone only holds its own card.
+            ignoreElements: fitPage ? (el)=>el !== node && el.classList && el.classList.contains("rc-sheet") && !el.contains(node) : undefined,
+            logging: false,
             // Some captured sections (e.g. Monthly Exams) embed their own on-screen
             // toolbar buttons (Save/Lock, sort toggle) right inside the block being
             // captured. Hide anything marked .no-print in the captured clone only,
@@ -3257,9 +3263,15 @@ async function nodeToPdfPageSlices(node) {
             h = pageHmm;
             w = pageHmm / ratio;
         }
+        // JPEG (q0.92) instead of PNG: jsPDF embeds JPEG data as-is, whereas a PNG
+        // must be decoded and re-deflated by jsPDF in JS, which is very slow for
+        // multi-megapixel pages and makes the file several MB per card.
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+        canvas.width = canvas.height = 0; // free the bitmap memory right away
         return [
             {
-                dataUrl: canvas.toDataURL("image/png"),
+                dataUrl,
+                format: "JPEG",
                 widthMm: w,
                 heightMm: h,
                 xMm: (pageWmm - w) / 2,
@@ -3362,6 +3374,7 @@ async function downloadNodesAsPdf(nodes, filename) {
     // Optional 4th argument { fitPage: true } = one node per A4 page, no slicing
     // (used by Report Cards).
     const fitPage = arguments.length > 3 && !!arguments[3] && arguments[3].fitPage === true;
+    const onProgress = arguments.length > 3 && arguments[3] && typeof arguments[3].onProgress === "function" ? arguments[3].onProgress : null;
     const validNodes = nodes.filter(Boolean);
     if (!validNodes.length) return;
     const pdf = new jsPDF({
@@ -3371,13 +3384,20 @@ async function downloadNodesAsPdf(nodes, filename) {
         compress: true
     });
     let started = false;
+    let done = 0;
     for (const node of validNodes){
-        const slices = await nodeToPdfPageSlices(node, 3, orientation, fitPage);
+        // Report cards use scale 2 (~190 dpi on A4, still crisp for print);
+        // other sheets keep the original scale 3.
+        const slices = await nodeToPdfPageSlices(node, fitPage ? 2 : 3, orientation, fitPage);
         for (const slice of slices){
             if (started) pdf.addPage();
-            pdf.addImage(slice.dataUrl, "PNG", slice.xMm || 0, slice.yMm || 0, slice.widthMm, slice.heightMm);
+            pdf.addImage(slice.dataUrl, slice.format || "PNG", slice.xMm || 0, slice.yMm || 0, slice.widthMm, slice.heightMm, undefined, "FAST");
             started = true;
         }
+        done++;
+        if (onProgress) onProgress(done, validNodes.length);
+        // Let the browser repaint / stay responsive between cards.
+        await new Promise((r)=>setTimeout(r, 0));
     }
     pdf.save(filename);
 }
@@ -13966,6 +13986,7 @@ function NurseryReportCard(param) {
     const [year, setYear] = useState(school.year || String(new Date().getFullYear()));
     const [search, setSearch] = useState("");
     const [pdfBusy, setPdfBusy] = useState(false);
+    const [pdfProgress, setPdfProgress] = useState("");
     const cardsWrapRef = useRef(null);
     const tk = "".concat(term, "__").concat(year);
     const classStudents = useMemo(()=>students.filter((s)=>s.className === cls && s.name.toLowerCase().includes(search.toLowerCase())).sort((a, b)=>a.name.localeCompare(b.name)), [
@@ -14099,14 +14120,16 @@ function NurseryReportCard(param) {
                                 var _cardsWrapRef_current;
                                 const nodes = Array.from(((_cardsWrapRef_current = cardsWrapRef.current) === null || _cardsWrapRef_current === void 0 ? void 0 : _cardsWrapRef_current.querySelectorAll(".rc-sheet")) || []);
                                 await downloadNodesAsPdf(nodes, "".concat(safeFileName(cls), "_").concat(safeFileName(term), "_").concat(year, "_Report_Cards.pdf"), "portrait", {
-                                    fitPage: true
+                                    fitPage: true,
+                                    onProgress: (d, t)=>setPdfProgress("".concat(d, "/").concat(t))
                                 });
                             } finally{
                                 setPdfBusy(false);
+                                setPdfProgress("");
                             }
                         },
                         style: pdfBusy ? btnPdfBusy : btnPdf,
-                        children: pdfBusy ? "⏳ Generating..." : "📕 Download PDF"
+                        children: pdfBusy ? "⏳ Generating".concat(pdfProgress ? " " + pdfProgress : "", "...") : "📕 Download PDF"
                     }),
                     /*#__PURE__*/ _jsx("button", {
                         style: btnPrimary,
@@ -23197,6 +23220,7 @@ function ReportCards(param) {
     const [year, setYear] = useState(school.year || String(new Date().getFullYear()));
     const [search, setSearch] = useState("");
     const [pdfBusy, setPdfBusy] = useState(false);
+    const [pdfProgress, setPdfProgress] = useState("");
     const cardsWrapRef = useRef(null);
     const isLower = LOWER_CLASSES.includes(cls);
     const subjects = isLower ? LOWER_SUBJECTS : UPPER_SUBJECTS;
@@ -23505,14 +23529,16 @@ function ReportCards(param) {
                                 var _cardsWrapRef_current;
                                 const nodes = Array.from(((_cardsWrapRef_current = cardsWrapRef.current) === null || _cardsWrapRef_current === void 0 ? void 0 : _cardsWrapRef_current.querySelectorAll(".rc-sheet")) || []);
                                 await downloadNodesAsPdf(nodes, "".concat(safeFileName(cls), "_").concat(safeFileName(term), "_").concat(year, "_Report_Cards.pdf"), "portrait", {
-                                    fitPage: true
+                                    fitPage: true,
+                                    onProgress: (d, t)=>setPdfProgress("".concat(d, "/").concat(t))
                                 });
                             } finally{
                                 setPdfBusy(false);
+                                setPdfProgress("");
                             }
                         },
                         style: pdfBusy ? btnPdfBusy : btnPdf,
-                        children: pdfBusy ? "⏳ Generating..." : "📕 Download PDF"
+                        children: pdfBusy ? "⏳ Generating".concat(pdfProgress ? " " + pdfProgress : "", "...") : "📕 Download PDF"
                     }),
                     /*#__PURE__*/ _jsx("button", {
                         style: btnPrimary,
